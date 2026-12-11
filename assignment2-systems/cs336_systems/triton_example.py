@@ -2,6 +2,7 @@ import torch
 
 import triton
 import triton.language as tl
+from triton.runtime import driver
 
 DEVICE=triton.runtime.driver.active.get_active_torch_device()
 
@@ -35,6 +36,15 @@ def add(x:torch.Tensor,y:torch.Tensor):
 
     return output
 
+@triton.jit
+def softmax_kernel(output_ptr,input_ptr,
+                   input_row_stride,output_row_stride,
+                   n_rows,n_cols,BLOCK_SIZE: tl.constexpr,
+                   num_stages:tl.constexpr):
+    row_start=tl.program_id(0)
+    row_step=tl.num_programs(0)
+    for row_idx in tl.range(row_start,n_rows,row_step,num_stages=num_stages):
+        row_start_ptr=input_ptr+row_idx*input_row_stride
 torch.manual_seed(0)
 size = 98432
 x = torch.rand(size, device=DEVICE)
