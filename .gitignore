@@ -166,6 +166,7 @@ cython_debug/
 
 /data/
 /outputs/
+/nanoGPT/figures/
 
 .pytest_tmp
 /.DS_Store
@@ -175,3 +176,11 @@ pyrightconfig.json
 
 # Nsight Systems profiling reports
 *.nsys-rep
+
+# nanoGPT 训练输出与模型权重（防止目录里生成非 .pt 文件被误提交）
+/nanoGPT/out*/
+*.pth
+*.ckpt
+*.safetensors
+# 实验日志 / 缓存
+wandb/
