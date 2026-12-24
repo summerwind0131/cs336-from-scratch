@@ -7,6 +7,7 @@ import numpy as np
 import time
 import torch
 from model import GPTConfig, GPT
+from optimizer.AdamW import build_optimizer
 
 # -----------------------------------------------------------------------------
 batch_size = 12
@@ -57,7 +58,14 @@ gptconf = GPTConfig(
 model = GPT(gptconf)
 model.to(device)
 
-optimizer = model.configure_optimizers(weight_decay=1e-2, learning_rate=1e-4, betas=(0.9, 0.95), device_type=device_type)
+param_groups=model.get_param_groups(1e-2)
+
+optimizer=build_optimizer(
+    param_groups,
+    learning_rate=1e-4,
+    betas=(0.9,0.95),
+    device_type=device_type
+)
 
 if compile:
     print("Compiling model...")
